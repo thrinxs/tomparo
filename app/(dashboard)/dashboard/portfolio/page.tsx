@@ -150,7 +150,7 @@ export default function PortfolioListPage() {
                     setForm(f => ({ ...f, title: t, slug: autoSlug(t) }));
                   }}
                   placeholder="e.g. My UX Design Work"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
@@ -158,7 +158,7 @@ export default function PortfolioListPage() {
                 <select
                   value={form.category}
                   onChange={e => setForm(f => ({ ...f, category: e.target.value }))}
-                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="">Select a category</option>
                   {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -170,7 +170,7 @@ export default function PortfolioListPage() {
                   value={form.tagline}
                   onChange={e => setForm(f => ({ ...f, tagline: e.target.value }))}
                   placeholder="e.g. Designing experiences that convert"
-                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
@@ -180,7 +180,7 @@ export default function PortfolioListPage() {
                   <input
                     value={form.slug}
                     onChange={e => setForm(f => ({ ...f, slug: e.target.value }))}
-                    className="flex-1 px-3 py-2.5 text-sm focus:outline-none"
+                    className="flex-1 px-3 py-2.5 text-sm text-slate-800 focus:outline-none"
                   />
                 </div>
               </div>
