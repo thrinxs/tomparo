@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import toast from "react-hot-toast";
+import AttachmentEditor, { Attachment } from "@/components/portfolio/AttachmentEditor";
+import ImageUploader from "@/components/portfolio/ImageUploader";
 
 const CATEGORIES = [
   "Web Development","Mobile Development","UI/UX Design","Graphic Design",
@@ -266,10 +268,12 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-600 mb-1 block">Cover Image URL</label>
-              <input value={coverImage} onChange={e => setCoverImage(e.target.value)}
-                placeholder="https://..."
-                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <ImageUploader
+                label="Cover Image"
+                hint="(optional)"
+                value={coverImage}
+                onChange={setCoverImage}
+              />
             </div>
           </div>
         </div>
@@ -432,10 +436,12 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-xs font-semibold text-slate-600 mb-1 block">Cover Image URL</label>
-                        <input value={proj.coverImage} onChange={e => updateProject(proj.id, "coverImage", e.target.value)}
-                          placeholder="https://..."
-                          className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <ImageUploader
+                        label="Cover Image"
+                        hint="(auto-set from video URL)"
+                        value={proj.coverImage}
+                        onChange={(url) => updateProject(proj.id, "coverImage", url)}
+                      />
                       </div>
                       <div>
                         <label className="text-xs font-semibold text-slate-600 mb-1 block">Live URL</label>
