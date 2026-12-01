@@ -18,17 +18,13 @@ export async function POST(req: NextRequest) {
     const file = formData.get("file") as File | null;
     if (!file) return NextResponse.json({ error: "No file provided" }, { status: 400 });
 
-    const allowed = ["image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"];
-    if (!allowed.includes(file.type)) {
-      return NextResponse.json({ error: "Only JPG, PNG, WEBP and GIF allowed" }, { status: 400 });
+    // 20MB max
+    if (file.size > 20 * 1024 * 1024) {
+      return NextResponse.json({ error: "File must be under 20MB" }, { status: 400 });
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      return NextResponse.json({ error: "Image must be under 5MB" }, { status: 400 });
-    }
-
-    const ext = file.name.split(".").pop() || "jpg";
-    const filename = `${userId}/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+    const originalName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    const filename = `${userId}/${Date.now()}-${originalName}`;
 
     const arrayBuffer = await file.arrayBuffer();
     const buffer = new Uint8Array(arrayBuffer);
@@ -36,7 +32,7 @@ export async function POST(req: NextRequest) {
     const { error: uploadError } = await supabase.storage
       .from("portfolio-media")
       .upload(filename, buffer, {
-        contentType: file.type,
+        contentType: file.type || "application/octet-stream",
         upsert: false,
       });
 
@@ -49,9 +45,14 @@ export async function POST(req: NextRequest) {
       .from("portfolio-media")
       .getPublicUrl(filename);
 
-    return NextResponse.json({ url: urlData.publicUrl });
+    return NextResponse.json({
+      url: urlData.publicUrl,
+      name: file.name,
+      type: file.type,
+      size: file.size,
+    });
   } catch (err) {
-    console.error("[PORTFOLIO_IMAGE_UPLOAD]", err);
+    console.error("[PORTFOLIO_FILE_UPLOAD]", err);
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 });
   }
 }

@@ -244,12 +244,12 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
             <div>
               <label className="text-xs font-semibold text-slate-600 mb-1 block">Title *</label>
               <input value={title} onChange={e => setTitle(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs font-semibold text-slate-600 mb-1 block">Category *</label>
               <select value={category} onChange={e => setCategory(e.target.value)}
-                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
               </select>
             </div>
@@ -257,14 +257,14 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
               <label className="text-xs font-semibold text-slate-600 mb-1 block">Tagline</label>
               <input value={tagline} onChange={e => setTagline(e.target.value)}
                 placeholder="e.g. Building beautiful digital experiences"
-                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             </div>
             <div>
               <label className="text-xs font-semibold text-slate-600 mb-1 block">URL Slug</label>
               <div className="flex items-center border border-slate-200 rounded-xl overflow-hidden">
                 <span className="px-3 py-2.5 bg-slate-50 text-slate-400 text-xs border-r border-slate-200 whitespace-nowrap">tomparo.com/portfolio/</span>
                 <input value={slug} onChange={e => setSlug(e.target.value)}
-                  className="flex-1 px-3 py-2.5 text-sm focus:outline-none" />
+                  className="flex-1 px-3 py-2.5 text-sm text-slate-800 focus:outline-none" />
               </div>
             </div>
             <div>
@@ -411,19 +411,19 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
                       <label className="text-xs font-semibold text-slate-600 mb-1 block">Project Title *</label>
                       <input value={proj.title} onChange={e => updateProject(proj.id, "title", e.target.value)}
                         placeholder="e.g. Brand Identity for TechCorp"
-                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-slate-600 mb-1 block">Description</label>
                       <textarea value={proj.description} onChange={e => updateProject(proj.id, "description", e.target.value)}
                         rows={3} placeholder="What did you build? What was the impact?"
-                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
+                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none" />
                     </div>
                     <div>
                       <label className="text-xs font-semibold text-slate-600 mb-1 block">Video URL (YouTube, Google Drive, Vimeo)</label>
                       <input value={proj.videoUrl} onChange={e => updateProject(proj.id, "videoUrl", e.target.value)}
                         placeholder="https://youtube.com/watch?v=... or drive.google.com/..."
-                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                       {proj.videoUrl && (
                         <div className="mt-2 flex items-center gap-2">
                           {proj.coverImage && <img src={proj.coverImage} alt="thumb" className="w-20 h-12 object-cover rounded-lg" />}
@@ -447,7 +447,7 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
                         <label className="text-xs font-semibold text-slate-600 mb-1 block">Live URL</label>
                         <input value={proj.liveUrl} onChange={e => updateProject(proj.id, "liveUrl", e.target.value)}
                           placeholder="https://..."
-                          className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                          className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                       </div>
                     </div>
                     <div>
@@ -456,7 +456,7 @@ export default function PortfolioEditorPage({ params }: { params: Promise<{ id: 
                         value={proj.tags.join(", ")}
                         onChange={e => updateProject(proj.id, "tags", e.target.value.split(",").map(t => t.trim()).filter(Boolean))}
                         placeholder="React, Figma, Branding"
-                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        className="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
                     <button onClick={() => saveProject(proj)}
                       className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-sm font-semibold transition flex items-center justify-center gap-2">
